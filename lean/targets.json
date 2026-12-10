@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025515-F4BE-DzhenzherSakbaevRandomSemigroupSLLN",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be a real or complex Banach space and let $A,A_1,A_2,\\ldots$ be the random generators described below. For $n\\ge 1$ and $t\\ge 0$, form the product in the displayed order and let $B$ be the Bochner expectation of $A$.\n\n$$P_n(t,\\omega)=e^{(t/n)A_1(\\omega)}\\cdots e^{(t/n)A_n(\\omega)},\\qquad B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.$$\n\nProve the strong law of large numbers for these random semigroups. For every fixed $x\\in X$ and $T>0$, almost surely in $\\omega$,\n\n$$\\lim_{n\\to\\infty}\\sup_{t\\in[0,T]}\\bigl\\|(P_n(t,\\omega)-e^{tB})x\\bigr\\|_X=0.$$",
+          "title": "Dzhenzher–Sakbaev Conjecture 2.6 on the Strong Law of Large Numbers for random semigroups",
+          "value": "The conjecture asks whether the strong operator limit of ordered products of bounded random semigroup factors holds on every Banach space. The conclusion gives uniform convergence on bounded time intervals after application to each fixed vector."
+        },
+        "zh": {
+          "statement": "设 $X$ 为实或复巴拿赫空间，$A,A_1,A_2,\\ldots$ 为下述随机生成元。对 $n\\ge 1$ 和 $t\\ge 0$，按式中从左到右的顺序取乘积，并令 $B$ 为 $A$ 的 Bochner 期望。\n\n$$P_n(t,\\omega)=e^{(t/n)A_1(\\omega)}\\cdots e^{(t/n)A_n(\\omega)},\\qquad B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.$$\n\n证明这些随机半群的强大数定律。对每个固定的 $x\\in X$ 和 $T>0$，关于 $\\omega$ 几乎必然有\n\n$$\\lim_{n\\to\\infty}\\sup_{t\\in[0,T]}\\bigl\\|(P_n(t,\\omega)-e^{tB})x\\bigr\\|_X=0.$$",
+          "title": "Dzhenzher–Sakbaev 猜想 2.6：巴拿赫空间上随机半群的强大数定律",
+          "value": "这一猜想询问，有界随机生成元产生的半群因子按顺序相乘时，能否在任意巴拿赫空间上得到强算子极限。结论要求乘积作用到每个固定向量后，在有界时间区间上一致收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. V. Dzhenzher",
+          "V. Zh. Sakbaev"
+        ],
+        "locator": "arXiv:2507.07658v3, §2, Conjecture 2.6 and Theorem 2.4, p. 4. The probability conventions are on pp. 2–4.",
+        "path": "README.md",
+        "prior_credit": "Dzhenzher and Sakbaev proposed Conjecture 2.6 after proving Theorem 2.4 for uniformly smooth Banach spaces and Theorem 2.5 in the weak operator topology for all Banach spaces. They also note the strong operator consequence for ℓ₁ by Schur’s theorem. The cited TrureTuring theorem proves the full strong operator conclusion for arbitrary Banach spaces under the weaker independence requirement of pairwise independence.",
+        "revision": "d9e2ab4c362014834710062f3ce1a39c80c3273e",
+        "sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440"
+      },
+      "state": "preparing",
+      "target_digest": "d289359d92f8b8946686d874e8ad0e79a8bb500d555ca12b71d5f8bef5fc609c"
+    }
+  }
 }

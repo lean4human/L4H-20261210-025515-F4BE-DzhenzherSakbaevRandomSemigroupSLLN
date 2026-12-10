@@ -24,6 +24,30 @@
           "value": "这一猜想询问，有界随机生成元产生的半群因子按顺序相乘时，能否在任意巴拿赫空间上得到强算子极限。结论要求乘积作用到每个固定向量后，在有界时间区间上一致收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "At time zero both terms give the identity operator. The auxiliary empty product at n = 0 leaves the atTop limit unchanged, and zero vectors and zero Banach spaces are included.",
+        "correspondence": {
+          "conclusion": "For each fixed vector and positive horizon, almost surely every positive tolerance gives an eventual norm estimate for all times in the closed interval.",
+          "correspondence": "The ordered factors and integral represent the displayed product and comparison generator. The eventual uniform vector estimate equals the zero limit of the time supremum.",
+          "definitions": "The target uses continuous linear endomorphisms, operator-norm Borel sets and the Banach algebra exponential. The product uses indices one through n and the expectation uses index zero.",
+          "hypotheses": "The probability space is complete and the Bochner measurable family is jointly independent and identically distributed, with one common almost-sure operator norm bound.",
+          "reviewer": "site-review-aVGt2fvDflxae6U_Yo5mSWgJ_s3iITM6_WW3XpGkPI4",
+          "scope": "The target covers the arbitrary Banach-space conjecture. The uniformly smooth SOT theorem and arbitrary Banach-space WOT theorem are established results in the paper. The paper separately asks about a common expectation and about equivalent norms.",
+          "source_statement": "Conjecture 2.6 on page 4 of arXiv:2507.07658v3 extends the strong operator assertion of Theorem 2.4 to arbitrary Banach spaces. Pages 2–4 supply the conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib for probability, integration, continuous linear maps, filters and exponentials. The fixed TrureTuring theorem is a proof dependency.",
+        "domains": "The quantifiers cover real or complex Banach spaces and complete probability spaces with a countable family of bounded endomorphisms.",
+        "evidence": {
+          "audit_sha256": "ad7815a49b069b9ac9d7286f751b87f730326e868155c7a5e39f1b00bb77eb49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f588a35f1ca03ab6665a1cf761137f79139acb9c2308c40ac630dcac30e6161f"
+        },
+        "nonvacuity": "A one-point complete probability space with constant zero generators on the real scalar space satisfies all generator hypotheses with a zero bound.",
+        "preparer": "site-publication-d9e2ab4c362014834710062f3ce1a39c80c3273e",
+        "reviewer": "site-review-aVGt2fvDflxae6U_Yo5mSWgJ_s3iITM6_WW3XpGkPI4",
+        "source_sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440",
+        "target_digest": "d289359d92f8b8946686d874e8ad0e79a8bb500d555ca12b71d5f8bef5fc609c"
+      },
       "source": {
         "authors": [
           "S. V. Dzhenzher",
@@ -35,7 +59,7 @@
         "revision": "d9e2ab4c362014834710062f3ce1a39c80c3273e",
         "sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d289359d92f8b8946686d874e8ad0e79a8bb500d555ca12b71d5f8bef5fc609c"
     }
   }

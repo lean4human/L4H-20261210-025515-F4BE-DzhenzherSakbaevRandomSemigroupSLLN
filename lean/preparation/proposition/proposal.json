@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a real or complex Banach space",
+      "id": "banach-domain",
+      "lean_fragment": "∀ (𝕜 E Ω : Type) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n    [CompleteSpace E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\Omega,\\mathcal F,\\mathbb P)$ be a complete probability space. Write $\\mathcal L(X)$ for the Banach algebra of bounded linear operators on $X$, with the operator norm.",
+      "id": "probability-and-operator-domain",
+      "lean_fragment": "    [CompleteSpace E] [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] [μ.IsComplete],\n    letI := NormedAlgebra.restrictScalars ℝ 𝕜 (E →L[𝕜] E)\n    letI : MeasurableSpace (E →L[𝕜] E) := borel (E →L[𝕜] E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maps $A,A_1,A_2,\\ldots:\\Omega\\to\\mathcal L(X)$ are Bochner measurable, jointly independent and identically distributed, with independence and distributions taken for the operator-norm Borel sets.",
+      "id": "iid-and-measurability",
+      "lean_fragment": "    ∀ (a : ℕ → Ω → E →L[𝕜] E),\n      (∀ i, AEStronglyMeasurable (a i) μ) →\n      iIndepFun a μ →\n      (∀ i, IdentDistrib (a i) (a 0) μ μ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a common bound $M<\\infty$ such that $\\|A(\\omega)\\|_{\\mathrm{op}}\\le M$ and $\\|A_i(\\omega)\\|_{\\mathrm{op}}\\le M$ for every $i\\ge 1$, almost surely.",
+      "id": "common-bound",
+      "lean_fragment": "      ∀ (m : ℝ), (∀ i, ∀ᵐ ω ∂μ, ‖a i ω‖ ≤ m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P_n(t,\\omega)=e^{(t/n)A_1(\\omega)}\\cdots e^{(t/n)A_n(\\omega)},\\qquad B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.$$",
+      "id": "ordered-product",
+      "lean_fragment": "  (List.ofFn fun i : Fin n => NormedSpace.exp (((t / n : ℝ) : 𝕜) • a (i.val + 1) ω)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.",
+      "id": "reference-expectation",
+      "lean_fragment": "            NormedSpace.exp (((t : ℝ) : 𝕜) • ∫ z, a 0 z ∂μ)) x‖ < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $x\\in X$ and $T>0$, almost surely in $\\omega$,\n\n$$\\lim_{n\\to\\infty}\\sup_{t\\in[0,T]}\\bigl\\|(P_n(t,\\omega)-e^{tB})x\\bigr\\|_X=0.$$",
+      "id": "uniform-sot-limit",
+      "lean_fragment": "      ∀ (x : E) (T : ℝ), 0 < T → ∀ᵐ ω ∂μ,\n        ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ t ∈ Set.Icc (0 : ℝ) T,\n          ‖(dzhenzherSakbaevSemigroupProduct a n t ω -\n            NormedSpace.exp (((t : ℝ) : 𝕜) • ∫ z, a 0 z ∂μ)) x‖ < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9e2ab4c362014834710062f3ce1a39c80c3273e",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the generator measurability, joint independence, common law and almost-sure norm bound explicit. It fixes the multiplication order, Bochner expectation and the almost-sure uniform limit at each fixed vector.",
+      "credit": "S. V. Dzhenzher and V. Zh. Sakbaev proposed Conjecture 2.6 on page 4 of arXiv:2507.07658v3 in 2025. The fixed TrureTuring theorem RandomExponentialProductSLLN.result supplies the subsequent formal proof.",
+      "motivation": "The paper proves the strong law for uniformly smooth Banach spaces and a weak operator law for arbitrary Banach spaces. Conjecture 2.6 asks for the strong operator conclusion on every Banach space for bounded i.i.d. generators, uniformly on each bounded time interval.",
+      "statement": "Let $X$ be a real or complex Banach space and let $A,A_1,A_2,\\ldots$ be the random generators described below. For $n\\ge 1$ and $t\\ge 0$, form the product in the displayed order and let $B$ be the Bochner expectation of $A$.\n\n$$P_n(t,\\omega)=e^{(t/n)A_1(\\omega)}\\cdots e^{(t/n)A_n(\\omega)},\\qquad B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.$$\n\nProve the strong law of large numbers for these random semigroups. For every fixed $x\\in X$ and $T>0$, almost surely in $\\omega$,\n\n$$\\lim_{n\\to\\infty}\\sup_{t\\in[0,T]}\\bigl\\|(P_n(t,\\omega)-e^{tB})x\\bigr\\|_X=0.$$",
+      "title": "Dzhenzher–Sakbaev Conjecture 2.6 on the Strong Law of Large Numbers for random semigroups"
+    },
+    "zh": {
+      "contribution": "目标明确生成元的可测性、联合独立同分布、共同的几乎处处算子范数界、乘积顺序、Bochner 期望，以及对固定向量的几乎必然时间一致收敛。",
+      "credit": "S. V. Dzhenzher 与 V. Zh. Sakbaev 于 2025 年在 arXiv:2507.07658v3 第 4 页提出猜想 2.6。后续形式化证明由 TrureTuring 的固定声明 RandomExponentialProductSLLN.result 给出。",
+      "motivation": "论文在一致光滑巴拿赫空间中证明强算子大数定律，并在任意巴拿赫空间中证明弱算子版本。猜想 2.6 询问有界独立同分布生成元的强算子结论能否推广到任意巴拿赫空间，在每个有界时间区间上一致几乎必然成立。",
+      "statement": "设 $X$ 为实或复巴拿赫空间，$A,A_1,A_2,\\ldots$ 为下述随机生成元。对 $n\\ge 1$ 和 $t\\ge 0$，按式中从左到右的顺序取乘积，并令 $B$ 为 $A$ 的 Bochner 期望。\n\n$$P_n(t,\\omega)=e^{(t/n)A_1(\\omega)}\\cdots e^{(t/n)A_n(\\omega)},\\qquad B=\\mathbb E A=\\int_\\Omega A\\,d\\mathbb P.$$\n\n证明这些随机半群的强大数定律。对每个固定的 $x\\in X$ 和 $T>0$，关于 $\\omega$ 几乎必然有\n\n$$\\lim_{n\\to\\infty}\\sup_{t\\in[0,T]}\\bigl\\|(P_n(t,\\omega)-e^{tB})x\\bigr\\|_X=0.$$",
+      "title": "Dzhenzher–Sakbaev 猜想 2.6：巴拿赫空间上随机半群的强大数定律"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025515-F4BE-DzhenzherSakbaevRandomSemigroupSLLN",
+  "review_scope": {
+    "boundary_cases": "At time zero both terms give the identity operator. The auxiliary empty product at n = 0 leaves the atTop limit unchanged, and zero vectors and zero Banach spaces are included.",
+    "correspondence": {
+      "conclusion": "For each fixed vector and positive horizon, almost surely every positive tolerance gives an eventual norm estimate for all times in the closed interval.",
+      "correspondence": "The ordered factors and integral represent the displayed product and comparison generator. The eventual uniform vector estimate equals the zero limit of the time supremum.",
+      "definitions": "The target uses continuous linear endomorphisms, operator-norm Borel sets and the Banach algebra exponential. The product uses indices one through n and the expectation uses index zero.",
+      "hypotheses": "The probability space is complete and the Bochner measurable family is jointly independent and identically distributed, with one common almost-sure operator norm bound.",
+      "reviewer": "site-review-aVGt2fvDflxae6U_Yo5mSWgJ_s3iITM6_WW3XpGkPI4",
+      "scope": "The target covers the arbitrary Banach-space conjecture. The uniformly smooth SOT theorem and arbitrary Banach-space WOT theorem are established results in the paper. The paper separately asks about a common expectation and about equivalent norms.",
+      "source_statement": "Conjecture 2.6 on page 4 of arXiv:2507.07658v3 extends the strong operator assertion of Theorem 2.4 to arbitrary Banach spaces. Pages 2–4 supply the conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib for probability, integration, continuous linear maps, filters and exponentials. The fixed TrureTuring theorem is a proof dependency.",
+    "domains": "The quantifiers cover real or complex Banach spaces and complete probability spaces with a countable family of bounded endomorphisms.",
+    "nonvacuity": "A one-point complete probability space with constant zero generators on the real scalar space satisfies all generator hypotheses with a zero bound.",
+    "preparer": "site-publication-d9e2ab4c362014834710062f3ce1a39c80c3273e",
+    "reviewer": "site-review-aVGt2fvDflxae6U_Yo5mSWgJ_s3iITM6_WW3XpGkPI4",
+    "source_sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440",
+    "target_digest": "d289359d92f8b8946686d874e8ad0e79a8bb500d555ca12b71d5f8bef5fc609c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. V. Dzhenzher",
+      "V. Zh. Sakbaev"
+    ],
+    "locator": "arXiv:2507.07658v3, §2, Conjecture 2.6 and Theorem 2.4, p. 4. The probability conventions are on pp. 2–4.",
+    "path": "README.md",
+    "prior_credit": "Dzhenzher and Sakbaev proposed Conjecture 2.6 after proving Theorem 2.4 for uniformly smooth Banach spaces and Theorem 2.5 in the weak operator topology for all Banach spaces. They also note the strong operator consequence for ℓ₁ by Schur’s theorem. The cited TrureTuring theorem proves the full strong operator conclusion for arbitrary Banach spaces under the weaker independence requirement of pairwise independence.",
+    "revision": "d9e2ab4c362014834710062f3ce1a39c80c3273e",
+    "sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440"
+  },
+  "source_digest": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440",
+  "sources": {
+    "README.md": {
+      "sha256": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter MeasureTheory ProbabilityTheory\nopen scoped Topology\n\n/-- Ordered product for the generators indexed by 1 through n. -/\nnoncomputable def dzhenzherSakbaevSemigroupProduct {𝕜 E Ω : Type} [RCLike 𝕜]\n    [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n    (a : ℕ → Ω → E →L[𝕜] E) (n : ℕ) (t : ℝ) (ω : Ω) : E →L[𝕜] E :=\n  (List.ofFn fun i : Fin n => NormedSpace.exp (((t / n : ℝ) : 𝕜) • a (i.val + 1) ω)).prod\n\n/-- Dzhenzher and Sakbaev, Conjecture 2.6. The reference generator has index zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (𝕜 E Ω : Type) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n    [CompleteSpace E] [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] [μ.IsComplete],\n    letI := NormedAlgebra.restrictScalars ℝ 𝕜 (E →L[𝕜] E)\n    letI : MeasurableSpace (E →L[𝕜] E) := borel (E →L[𝕜] E)\n    ∀ (a : ℕ → Ω → E →L[𝕜] E),\n      (∀ i, AEStronglyMeasurable (a i) μ) →\n      iIndepFun a μ →\n      (∀ i, IdentDistrib (a i) (a 0) μ μ) →\n      ∀ (m : ℝ), (∀ i, ∀ᵐ ω ∂μ, ‖a i ω‖ ≤ m) →\n      ∀ (x : E) (T : ℝ), 0 < T → ∀ᵐ ω ∂μ,\n        ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ t ∈ Set.Icc (0 : ℝ) T,\n          ‖(dzhenzherSakbaevSemigroupProduct a n t ω -\n            NormedSpace.exp (((t : ℝ) : 𝕜) • ∫ z, a 0 z ∂μ)) x‖ < ε\n",
+    "state": "preparing",
+    "target_digest": "d289359d92f8b8946686d874e8ad0e79a8bb500d555ca12b71d5f8bef5fc609c"
+  },
+  "target_id": "proposition"
+}

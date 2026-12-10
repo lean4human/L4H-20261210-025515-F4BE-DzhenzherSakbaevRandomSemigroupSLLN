@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero Banach space is included. The error on its single vector vanishes for every product length and time.",
+      "clause": "banach-domain",
+      "conclusion": "The eventual assertion estimates the error in the Banach norm of E after the operator difference is applied to a fixed vector.",
+      "definitions": "RCLike supplies the real or complex scalar setting. The normed additive group, normed space and completeness structures specify the Banach space.",
+      "dependencies": "The domain uses the Mathlib structures RCLike, NormedAddCommGroup, NormedSpace and CompleteSpace.",
+      "hypotheses": "The vector space is complete with respect to its norm. Conjecture 2.6 allows arbitrary Banach spaces, as reflected by these instances.",
+      "nonvacuity": "The scalar space of real numbers with its usual norm is one valid choice of E. Constant operators on it meet the other assumptions.",
+      "quantifiers": "The scalar, Banach and sample types are universally quantified before the random generators are chosen.",
+      "scope_and_credit": "Page 2 of the paper fixes the real or complex scalar setting. Dzhenzher and Sakbaev quantify over Banach spaces in Conjecture 2.6 on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Completeness makes subsets of null sets measurable. Strong measurability only calls for essentially separable range of each operator-valued variable.",
+      "clause": "probability-and-operator-domain",
+      "conclusion": "The chosen measure is used for both the Bochner expectation of the reference generator and the almost-everywhere convergence event.",
+      "definitions": "The space of continuous linear endomorphisms carries the operator norm and Borel structure. Restriction of scalars supplies its real normed algebra.",
+      "dependencies": "Mathlib supplies Measure, its probability and complete-measure structures, the continuous linear maps and their Borel measurable space.",
+      "hypotheses": "IsProbabilityMeasure supplies mass one and μ.IsComplete supplies the completeness of the countably additive measure stated on page 2.",
+      "nonvacuity": "The unit point mass on a singleton with its full sigma algebra is a complete probability measure admissible here.",
+      "quantifiers": "The target ranges over an arbitrary measurable sample type and an arbitrary complete probability measure on it.",
+      "scope_and_credit": "The paper sets out the operator and probability conventions on pages 2–4 and discusses a distinct finitely additive example after Theorem 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family is countable, so exceptional null sets for its representatives can be combined in a single null set.",
+      "clause": "iid-and-measurability",
+      "conclusion": "The factors are independent and share a common Bochner expectation with a 0. The fixed proof uses the inherited pairwise independence of the positive-index tail.",
+      "definitions": "AEStronglyMeasurable gives strong measurability up to a null set. Completeness permits modifying the representative there and identifies this with the paper’s Bochner measurability.",
+      "dependencies": "The operator-norm Borel measurable space set in the target determines both the independence and the distributions. Completeness controls the possible null-set differences.",
+      "hypotheses": "iIndepFun imposes joint independence and IdentDistrib gives a common law with a 0. Factorization for the paper’s open-set events extends to Borel events by the generating pi systems.",
+      "nonvacuity": "A sequence all of whose members are the same deterministic operator is strongly measurable, jointly independent and identically distributed.",
+      "quantifiers": "Every generator indexed by a natural number, including the reference generator at zero, is subject to the measurability and distribution conditions.",
+      "scope_and_credit": "The i.i.d. hypothesis comes from Theorem 2.4 and the measurability and independence conventions come from pages 2–4. The later upstream theorem requires pairwise independence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero bound gives zero operators almost surely. A negative bound cannot satisfy the premise since the law has total mass one and norms are nonnegative.",
+      "clause": "common-bound",
+      "conclusion": "Measurability and the common bound on a probability space imply Bochner integrability. The integral supplies the generator of the comparison semigroup.",
+      "definitions": "The norm of E →L[𝕜] E is the operator norm. The finite common bound is represented by the real parameter m.",
+      "dependencies": "Bochner integrability follows from strong measurability, the operator norm bound and finiteness of the probability measure.",
+      "hypotheses": "For a fixed m there is a bound at almost every sample for each index. Countability gives a common full-measure set, and identical distribution propagates a bound on the reference generator.",
+      "nonvacuity": "Constant zero generators satisfy the bound with m = 0. A family equal to a deterministic bounded nonzero operator also satisfies the premise.",
+      "quantifiers": "Each real m satisfying the premise is admissible, which expresses a conclusion whenever a common finite bound exists.",
+      "scope_and_credit": "Theorem 2.4 supplies boundedness and Lemma 3.3 explicitly uses a common operator-norm bound. Changing all generators on a common null set preserves the almost-sure question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive n, t = 0 gives the identity product. The auxiliary n = 0 value is the empty product and has no bearing on the atTop limit.",
+      "clause": "ordered-product",
+      "conclusion": "The product in the convergence statement equals the displayed P_n. The reference expectation shown on the same display appears in the limit clause.",
+      "definitions": "List.ofFn and List.prod form the noncommutative product of operator exponentials. The real time step t/n is cast to 𝕜 before scalar multiplication.",
+      "dependencies": "The helper uses Mathlib’s List.ofFn, List.prod and NormedSpace.exp. Continuous endomorphism multiplication represents composition in the displayed order.",
+      "hypotheses": "The generators are bounded linear endomorphisms, giving the Banach algebra exponentials appearing in the displayed formula.",
+      "nonvacuity": "Every positive n yields a defined product for the constant zero sequence, with each factor the identity.",
+      "quantifiers": "For each n, t and sample, exactly n factors are enumerated, in increasing indices from one through n.",
+      "scope_and_credit": "The increasing sequence A_1 through A_n is the displayed order in the authors’ Theorem 2.4 and Conjecture 2.6. They retain the reference A separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the comparison operator is the identity. With a zero generator the integral is zero for every complete probability measure.",
+      "clause": "reference-expectation",
+      "conclusion": "The difference operator in the target subtracts the exponential of t times the reference integral. The resulting operator is then applied to x.",
+      "definitions": "The Bochner integral is taken in the operator Banach space with its real scalar restriction. Its value is B, and NormedSpace.exp represents e to the power tB.",
+      "dependencies": "Mathlib supplies the Bochner integral, the restricted scalar structure and the Banach algebra exponential used here.",
+      "hypotheses": "The complete probability space, strong measurability and the common finite bound ensure integrability of a 0.",
+      "nonvacuity": "For a deterministic reference generator and a probability measure the integral returns that generator, giving concrete values of B.",
+      "quantifiers": "The integral ranges over the probability sample space for the fixed reference random generator a 0, before applying the exponential at time t.",
+      "scope_and_credit": "The probability subsection on page 3 defines expectation by Bochner integration. Theorem 2.4 and Conjecture 2.6 use that expectation in the comparison semigroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 both exponentials give the identity, and excluding finitely many initial n has no effect. The conclusion also holds for the zero vector.",
+      "clause": "uniform-sot-limit",
+      "conclusion": "Continuity of the nonnegative norm error in t bounds its supremum on [0,T]. Using half the tolerance in the uniform estimate gives the strict supremum estimate and equivalence with the zero limit.",
+      "definitions": "The error is the Banach norm after evaluation at x. Uniformity means one eventual index threshold for all times at each given x, T, ω and ε.",
+      "dependencies": "The target uses Mathlib’s almost-everywhere and atTop filters, compact closed real intervals and the ordered product helper.",
+      "hypotheses": "The convergence uses the hypotheses on the same complete probability space and generator family. The horizon T is strictly positive.",
+      "nonvacuity": "Positive horizons and tolerances exist. For a one-point sample space and constant zero generators the assumptions hold and the norm error is zero.",
+      "quantifiers": "Fix x and T > 0, then take almost every ω, every ε > 0, sufficiently large natural n and every t in the compact interval [0,T].",
+      "scope_and_credit": "Theorem 2.4 concerns the uniformly smooth case and Theorem 2.5 the weak operator topology. Conjecture 2.6 asks for this strong operator limit in general, and the fixed TrureTuring declaration supplies the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f588a35f1ca03ab6665a1cf761137f79139acb9c2308c40ac630dcac30e6161f",
+  "repository": "lean4human/L4H-20261210-025515-F4BE-DzhenzherSakbaevRandomSemigroupSLLN",
+  "reviewer_operation": "site-review-aVGt2fvDflxae6U_Yo5mSWgJ_s3iITM6_WW3XpGkPI4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README and Target.lean with the decoded English and Chinese publication and with the topology and probability conventions on pages 2–4 of arXiv:2507.07658v3. Theorem 2.4 supplies the random generator hypotheses and fixed-vector uniform limit. Conjecture 2.6 keeps those hypotheses and extends the strong operator result to arbitrary Banach spaces. The seven clauses cover the Banach domain, probability and operator domain, joint i.i.d. and measurability premises, finite common bound, ordered product, reference expectation and convergence. Every excerpt and Lean fragment is a verbatim substring of the frozen files. The uniformly smooth result, weak operator result and the Schur consequence for ℓ₁ belong to the paper. The fixed TrureTuring theorem supplies the later positive answer by applying it to the shifted sequence and identifying the expectations.",
+  "source_digest": "35f9da749d6cd316f503850cab4d9c2725751d57ac87ea88831d58d670d7a440",
+  "target_id": "proposition"
+}
